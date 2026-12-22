@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK Mitra Pradana - Modern Playful Kindergarten</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bricolage Grotesque & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Bricolage Grotesque"', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        linen: '#FAF7F2',
+                        ink: '#1E293B',
+                        popYellow: '#FFD23F',
+                        popCoral: '#FF6B6B',
+                        popSky: '#4CC9F0',
+                        popMint: '#06D6A0',
+                        popLilac: '#A78BFA',
+                        popPeach: '#FF9F68',
+                    },
+                    boxShadow: {
+                        'pop': '5px 5px 0px 0px #1E293B',
+                        'pop-sm': '3px 3px 0px 0px #1E293B',
+                        'pop-lg': '8px 8px 0px 0px #1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF7F2;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+        /* Pola grid halus ala buku tulis modern */
+        .bg-grid-paper {
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Efek tombol tekan taktil */
+        .btn-pop {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-pop:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1E293B;
+        }
+        .btn-pop:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #1E293B;
+        }
+        .card-pop {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-pop:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0px 0px #1E293B;
+        }
+        /* Animasi modal */
+        .modal-enter {
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-grid-paper selection:bg-popYellow selection:text-ink">
+
+    <!-- ==================== FLOATING NAVBAR ==================== -->
+    <div class="sticky top-0 z-50 px-4 pt-3 pb-2">
+        <header class="max-w-7xl mx-auto bg-white border-2 border-ink rounded-full shadow-pop-sm px-4 sm:px-6 h-16 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#beranda" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-full bg-popYellow border-2 border-ink flex items-center justify-center text-ink group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-shapes text-lg"></i>
+                </div>
+                <div class="leading-none">
+                    <span class="font-display font-extrabold text-xl text-ink block">TK Mitra</span>
+                    <span class="text-[10px] font-extrabold tracking-widest text-popCoral uppercase">Pradana</span>
+                </div>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-700">
+                <a href="#beranda" class="hover:text-popCoral transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-popSky transition-colors">Tentang</a>
+                <a href="#program" class="hover:text-popMint transition-colors">Program</a>
+                <a href="#fasilitas" class="hover:text-popLilac transition-colors">Fasilitas</a>
+                <a href="#galeri" class="hover:text-popPeach transition-colors">Galeri</a>
+                <a href="#berita" class="hover:text-popCoral transition-colors">Berita</a>
+                <a href="#testimoni" class="hover:text-popLilac transition-colors">Testimoni</a>
+                <a href="#kontak" class="hover:text-popSky transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Tombol Aksi -->
+            <div class="hidden lg:flex items-center">
+                <button onclick="openModal('daftarModal')" class="btn-pop bg-popCoral text-white border-2 border-ink font-display font-bold text-sm px-5 py-2 rounded-full shadow-pop-sm flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles"></i> Daftar PPDB
+                </button>
+            </div>
+
+            <!-- Tombol Mobile -->
+            <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-full bg-popYellow border-2 border-ink flex items-center justify-center text-ink" aria-label="Buka Menu">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </header>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-white border-2 border-ink rounded-3xl shadow-pop p-4 space-y-1.5">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popYellow/40">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popSky/30">Tentang Kami</a>
+            <a href="#program" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popMint/30">Program Belajar</a>
+            <a href="#fasilitas" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popLilac/30">Fasilitas</a>
+            <a href="#galeri" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popPeach/30">Galeri Kegiatan</a>
+            <a href="#berita" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popCoral/20">Berita & Pengumuman</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popLilac/30">Cerita Orang Tua</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-2xl font-bold hover:bg-popSky/30">Kontak</a>
+            <button onclick="openModal('daftarModal'); toggleMobileMenu();" class="w-full mt-2 bg-popCoral text-white border-2 border-ink font-display font-bold py-3 rounded-2xl shadow-pop-sm">
+                <i class="fa-solid fa-paper-plane mr-1"></i> Daftar Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== HERO BENTO-GRID ==================== -->
+    <section id="beranda" class="pt-8 pb-16 lg:pt-12 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Kartu Utama Kiri -->
+                <div class="lg:col-span-7 bg-white border-2 border-ink rounded-[2.5rem] shadow-pop-lg p-7 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
+                    <!-- Aksen stiker pojok -->
+                    <div class="absolute -top-6 -right-6 w-28 h-28 bg-popYellow rounded-full border-2 border-ink opacity-80"></div>
+
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 bg-popMint/25 border-2 border-ink px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold mb-6">
+                            <span class="w-2.5 h-2.5 rounded-full bg-popMint border border-ink animate-pulse"></span>
+                            PPDB Tahun Ajaran 2027/2028 Dibuka!
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-ink leading-[1.08] tracking-tight mb-6">
+                            Ruang <span class="inline-block bg-popYellow px-3 py-0.5 rounded-2xl border-2 border-ink -rotate-1">Bermain</span>,
+                            <span class="inline-block bg-popSky/70 px-3 py-0.5 rounded-2xl border-2 border-ink rotate-1 mt-1">Belajar</span> &
+                            <span class="text-popCoral">Tumbuh</span> Bahagia
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 font-semibold leading-relaxed max-w-xl mb-8">
+                            TK Mitra Pradana menghadirkan pengalaman belajar modern yang aman, penuh warna, dan berbasis eksplorasi untuk menumbuhkan kreativitas serta karakter positif si kecil.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row gap-4">
+                        <button onclick="openModal('daftarModal')" class="btn-pop bg-popCoral text-white border-2 border-ink font-display font-bold text-lg px-7 py-3.5 rounded-full shadow-pop flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> Jadwalkan Kunjungan
+                        </button>
+                        <a href="#program" class="btn-pop bg-popYellow text-ink border-2 border-ink font-display font-bold text-lg px-7 py-3.5 rounded-full shadow-pop flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-compass"></i> Lihat Program
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Bento Kanan -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-5">
+                    <!-- Foto Hero -->
+                    <div class="col-span-2 bg-popSky border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden relative min-h-[260px]">
+                        <img data-gen-prompt="Warm, bright, colorful editorial photo of happy Indonesian kindergarten children playing and learning together in a modern sunny classroom with wooden toys, pastel walls, joyful expressions, soft natural light"
+                             src="https://placehold.co/700x450/4CC9F0/1E293B?text=Memuat+Foto..." 
+                             alt="Kegiatan anak-anak TK Mitra Pradana" 
+                             class="w-full h-full object-cover animate-pulse"
+                             onerror="this.src='https://placehold.co/700x450/FFD23F/1E293B?text=TK+Mitra+Pradana'">
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-ink rounded-full px-3.5 py-1 text-xs font-extrabold shadow-pop-sm">
+                            <i class="fa-solid fa-camera text-popCoral mr-1"></i> Suasana Kelas Ceria
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 1 -->
+                    <div class="bg-popYellow border-2 border-ink rounded-[2rem] shadow-pop p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-white border-2 border-ink flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-award text-amber-500"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="font-display font-extrabold text-3xl text-ink leading-none">20+</div>
+                            <div class="text-xs font-bold text-slate-800 mt-1">Tahun Pengalaman</div>
+                        </div>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="bg-popMint border-2 border-ink rounded-[2rem] shadow-pop p-5 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-white border-2 border-ink flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users text-emerald-600"></i>
+                        </div>
+                        <div class="mt-3">
+                            <div class="font-display font-extrabold text-3xl text-ink leading-none">1 : 10</div>
+                            <div class="text-xs font-bold text-slate-900 mt-1">Rasio Guru & Murid</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE STRIP ==================== -->
+    <div class="bg-ink text-white py-3.5 border-y-2 border-ink overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center md:justify-between items-center gap-4 text-xs sm:text-sm font-display font-bold tracking-wide uppercase">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-star text-popYellow"></i> Akreditasi A Unggul</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-palette text-popCoral"></i> Kurikulum Merdeka</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-shield-heart text-popMint"></i> Lingkungan Aman</span>
+            <span class="flex items-center gap-2"><i class="fa-solid fa-music text-popSky"></i> Ekstrakurikuler Seru</span>
+        </div>
+    </div>
+
+    <!-- ==================== TENTANG KAMI ==================== -->
+    <section id="tentang" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block bg-popSky border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">KENALI KAMI</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink">Kenapa Anak Betah di TK Mitra Pradana?</h2>
+                </div>
+                <p class="text-slate-600 font-semibold max-w-md text-sm sm:text-base">
+                    Kami merancang suasana sekolah seperti rumah kedua yang hangat, penuh tawa, dan mendukung setiap potensi unik anak.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="card-pop bg-popYellow/35 border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-popYellow border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-pop-sm">
+                        <i class="fa-solid fa-puzzle-piece text-ink"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-ink mb-2">Belajar Sambil Bermain</h3>
+                    <p class="text-slate-700 text-sm font-semibold leading-relaxed">Metode eksplorasi aktif agar anak mencintai proses belajar secara alami tanpa merasa terbebani.</p>
+                </div>
+
+                <div class="card-pop bg-popCoral/20 border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-popCoral border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-pop-sm text-white">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-ink mb-2">Guru Ramah & Telaten</h3>
+                    <p class="text-slate-700 text-sm font-semibold leading-relaxed">Pendidik bersertifikat PAUD yang sabar, penyayang, dan memahami tahap tumbuh kembang tiap anak.</p>
+                </div>
+
+                <div class="card-pop bg-popMint/25 border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="w-14 h-14 rounded-2xl bg-popMint border-2 border-ink flex items-center justify-center text-2xl mb-5 shadow-pop-sm text-ink">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-ink mb-2">Karakter & Kemandirian</h3>
+                    <p class="text-slate-700 text-sm font-semibold leading-relaxed">Membiasakan adab sopan santun, empati, berbagi, dan rasa percaya diri sejak usia dini.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROGRAM BELAJAR ==================== -->
+    <section id="program" class="py-16 lg:py-24 bg-white border-y-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-popMint border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">JENJANG KELAS</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink mb-3">Program Belajar Kami</h2>
+                <p class="text-slate-600 font-semibold">Setiap jenjang disesuaikan dengan tahap usia, motorik, dan kesiapan belajar si kecil.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <!-- Playgroup -->
+                <div class="card-pop bg-linen border-2 border-ink rounded-[2rem] shadow-pop p-7 flex flex-col">
+                    <div class="flex justify-between items-center mb-5">
+                        <span class="bg-popYellow border-2 border-ink text-ink font-extrabold text-xs px-3 py-1 rounded-full">Usia 2 - 4 Tahun</span>
+                        <div class="w-11 h-11 rounded-full bg-white border-2 border-ink flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-baby text-amber-500"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-ink mb-2">Playgroup</h3>
+                    <p class="text-slate-600 text-sm font-semibold mb-5">Fokus pada sosialisasi awal, stimulasi sensorik, motorik kasar & halus, serta kemandirian dasar.</p>
+                    <ul class="space-y-2.5 text-sm font-bold text-slate-700 mb-7 flex-1">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popMint"></i> Sensory Play & Eksplorasi</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popMint"></i> Gerak, Lagu & Bercerita</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popMint"></i> Senin, Rabu, Jumat (08.00 - 10.30)</li>
+                    </ul>
+                    <button onclick="openModal('daftarModal', 'Playgroup (2-4 Tahun)')" class="btn-pop w-full py-3 rounded-2xl bg-popYellow border-2 border-ink text-ink font-display font-bold shadow-pop-sm">
+                        Daftar Playgroup
+                    </button>
+                </div>
+
+                <!-- TK A -->
+                <div class="card-pop bg-popCoral/10 border-2 border-ink rounded-[2rem] shadow-pop p-7 flex flex-col relative">
+                    <div class="absolute -top-3.5 right-6 bg-popCoral text-white border-2 border-ink text-[11px] font-extrabold px-3 py-0.5 rounded-full shadow-pop-sm">FAVORIT</div>
+                    <div class="flex justify-between items-center mb-5">
+                        <span class="bg-popCoral text-white border-2 border-ink font-extrabold text-xs px-3 py-1 rounded-full">Usia 4 - 5 Tahun</span>
+                        <div class="w-11 h-11 rounded-full bg-white border-2 border-ink flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-palette text-popCoral"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-ink mb-2">TK A</h3>
+                    <p class="text-slate-600 text-sm font-semibold mb-5">Mengembangkan bahasa, kreativitas seni, pengenalan angka & huruf secara menyenangkan.</p>
+                    <ul class="space-y-2.5 text-sm font-bold text-slate-700 mb-7 flex-1">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popCoral"></i> Pra-Membaca & Berhitung Kreatif</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popCoral"></i> Bahasa Inggris Dasar (Fun English)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popCoral"></i> Senin - Jumat (07.30 - 11.00)</li>
+                    </ul>
+                    <button onclick="openModal('daftarModal', 'TK A (4-5 Tahun)')" class="btn-pop w-full py-3 rounded-2xl bg-popCoral border-2 border-ink text-white font-display font-bold shadow-pop-sm">
+                        Daftar TK A
+                    </button>
+                </div>
+
+                <!-- TK B -->
+                <div class="card-pop bg-linen border-2 border-ink rounded-[2rem] shadow-pop p-7 flex flex-col">
+                    <div class="flex justify-between items-center mb-5">
+                        <span class="bg-popSky border-2 border-ink text-ink font-extrabold text-xs px-3 py-1 rounded-full">Usia 5 - 6 Tahun</span>
+                        <div class="w-11 h-11 rounded-full bg-white border-2 border-ink flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-rocket text-sky-600"></i>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-ink mb-2">TK B</h3>
+                    <p class="text-slate-600 text-sm font-semibold mb-5">Persiapan matang menuju jenjang SD dengan penekanan pada logika, fokus, dan kerja sama tim.</p>
+                    <ul class="space-y-2.5 text-sm font-bold text-slate-700 mb-7 flex-1">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popSky"></i> Literasi, Numerasi & Sains Mini</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popSky"></i> Ekstrakurikuler Angklung & Tari</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-popSky"></i> Senin - Jumat (07.30 - 11.30)</li>
+                    </ul>
+                    <button onclick="openModal('daftarModal', 'TK B (5-6 Tahun)')" class="btn-pop w-full py-3 rounded-2xl bg-popSky border-2 border-ink text-ink font-display font-bold shadow-pop-sm">
+                        Daftar TK B
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FASILITAS ==================== -->
+    <section id="fasilitas" class="py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-popLilac text-white border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">SARANA & PRASARANA</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink">Fasilitas Ramah Anak</h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="card-pop bg-white border-2 border-ink rounded-3xl shadow-pop-sm p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-popSky/30 border-2 border-ink flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-fan text-xl text-sky-700"></i>
+                    </div>
+                    <h4 class="font-display font-extrabold text-ink">Kelas Ber-AC</h4>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">Nyaman & sirkulasi baik</p>
+                </div>
+                <div class="card-pop bg-white border-2 border-ink rounded-3xl shadow-pop-sm p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-popMint/30 border-2 border-ink flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-tree text-xl text-emerald-700"></i>
+                    </div>
+                    <h4 class="font-display font-extrabold text-ink">Taman Bermain</h4>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">Area outdoor berumput</p>
+                </div>
+                <div class="card-pop bg-white border-2 border-ink rounded-3xl shadow-pop-sm p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-popCoral/25 border-2 border-ink flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-book-open-reader text-xl text-popCoral"></i>
+                    </div>
+                    <h4 class="font-display font-extrabold text-ink">Pojok Baca</h4>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">Buku cerita bergambar</p>
+                </div>
+                <div class="card-pop bg-white border-2 border-ink rounded-3xl shadow-pop-sm p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-popLilac/30 border-2 border-ink flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-video text-xl text-purple-700"></i>
+                    </div>
+                    <h4 class="font-display font-extrabold text-ink">CCTV & UKS</h4>
+                    <p class="text-xs font-semibold text-slate-500 mt-1">Keamanan & kesehatan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERI KEGIATAN ==================== -->
+    <section id="galeri" class="py-16 lg:py-24 bg-popYellow/25 border-y-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-popPeach border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">MOMEN BAHAGIA</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink mb-3">Galeri Kegiatan Sekolah</h2>
+                <p class="text-slate-700 font-semibold">Potret keceriaan, kreativitas, dan petualangan belajar siswa-siswi TK Mitra Pradana setiap hari.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Foto 1 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Bright cheerful photo of young kindergarten children painting with colorful watercolors on paper at a small wooden table, happy smiles, sunny art room, soft natural lighting"
+                             src="https://placehold.co/600x450/FCE7F3/DB2777?text=Memuat+Foto..." alt="Kegiatan Melukis" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-popCoral uppercase tracking-wider">Kreativitas</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Hari Melukis Bebas</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popCoral/20 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-paintbrush text-sm"></i></span>
+                    </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Cheerful photo of happy kindergarten kids planting small green vegetable sprouts in a sunny school garden, watering cans, bright outdoor natural light, warm colors"
+                             src="https://placehold.co/600x450/DCFCE7/15803D?text=Memuat+Foto..." alt="Kegiatan Berkebun" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-emerald-600 uppercase tracking-wider">Alam & Sains</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Menanam Sayur Bersama</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popMint/30 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-leaf text-sm"></i></span>
+                    </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Joyful outdoor photo of kindergarten children doing morning gymnastics and stretching together on a lush green school playground under morning sunlight, colorful sportswear"
+                             src="https://placehold.co/600x450/FEF3C7/D97706?text=Memuat+Foto..." alt="Kegiatan Outdoor" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-amber-600 uppercase tracking-wider">Olahraga</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Senam Pagi Semangat</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popYellow/60 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-sun text-sm"></i></span>
+                    </div>
+                </div>
+
+                <!-- Foto 4 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Bright candid photo of kindergarten children on a fun field trip walking happily in a lush green botanical park with their friendly teacher, sunny day, colorful backpacks"
+                             src="https://placehold.co/600x450/E0F2FE/0369A1?text=Memuat+Foto..." alt="Field Trip" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">Field Trip</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Kunjungan Taman Kota</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popSky/40 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-bus text-sm"></i></span>
+                    </div>
+                </div>
+
+                <!-- Foto 5 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Vibrant photo of happy Indonesian kindergarten children performing on a colorful school stage playing bamboo angklung musical instruments, smiling proudly, festive lights"
+                             src="https://placehold.co/600x450/EDE9FE/6D28D9?text=Memuat+Foto..." alt="Pentas Seni" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-purple-600 uppercase tracking-wider">Pentas Seni</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Angklung & Tari</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popLilac/40 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-music text-sm"></i></span>
+                    </div>
+                </div>
+
+                <!-- Foto 6 -->
+                <div class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden">
+                    <div class="h-56 overflow-hidden border-b-2 border-ink">
+                        <img data-gen-prompt="Adorable bright photo of kindergarten children wearing little aprons making colorful healthy fruit skewers in a clean sunny classroom cooking class, happy smiles"
+                             src="https://placehold.co/600x450/FFEDD5/EA580C?text=Memuat+Foto..." alt="Cooking Class" class="w-full h-full object-cover animate-pulse">
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-orange-600 uppercase tracking-wider">Kemandirian</span>
+                            <h3 class="font-display font-bold text-lg text-ink">Cooking Class Buah</h3>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-popPeach/50 border-2 border-ink flex items-center justify-center"><i class="fa-solid fa-apple-whole text-sm"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BERITA & PENGUMUMAN ==================== -->
+    <section id="berita" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block bg-popCoral text-white border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">KABAR TERBARU</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink">Berita & Pengumuman</h2>
+                </div>
+                <p class="text-slate-600 font-semibold max-w-md text-sm">Ikuti agenda penting, liputan kegiatan, dan informasi terbaru dari TK Mitra Pradana.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Berita 1 -->
+                <article class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden flex flex-col">
+                    <div class="h-44 overflow-hidden relative border-b-2 border-ink">
+                        <img data-gen-prompt="Welcoming bright photo of a modern colorful kindergarten school entrance hallway with pastel decorations, sunny morning light, clean and inviting for new students"
+                             src="https://placehold.co/600x320/E0F2FE/0284C7?text=Memuat+Foto..." alt="Pengumuman PPDB" class="w-full h-full object-cover animate-pulse">
+                        <span class="absolute top-3 left-3 bg-popSky border-2 border-ink text-ink text-xs font-extrabold px-3 py-0.5 rounded-full">Pengumuman</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> 18 Desember 2026</div>
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2 leading-snug">Pendaftaran Siswa Baru (PPDB) Gelombang 1 Resmi Dibuka</h3>
+                        <p class="text-slate-600 text-sm font-semibold mb-4 flex-1">Segera daftarkan buah hati Anda untuk mendapatkan potongan biaya formulir dan sesi kunjungan kelas gratis.</p>
+                        <a href="#kontak" class="font-display font-bold text-sm text-sky-700 hover:underline inline-flex items-center gap-1">Info Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Berita 2 -->
+                <article class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden flex flex-col">
+                    <div class="h-44 overflow-hidden relative border-b-2 border-ink">
+                        <img data-gen-prompt="Lively colorful photo of a kindergarten school market day booth decorated with bunting flags, healthy homemade snacks, toys, and happy smiling kids"
+                             src="https://placehold.co/600x320/DCFCE7/15803D?text=Memuat+Foto..." alt="Market Day" class="w-full h-full object-cover animate-pulse">
+                        <span class="absolute top-3 left-3 bg-popMint border-2 border-ink text-ink text-xs font-extrabold px-3 py-0.5 rounded-full">Kegiatan</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> 10 Desember 2026</div>
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2 leading-snug">Serunya Acara Market Day & Pentas Akhir Semester</h3>
+                        <p class="text-slate-600 text-sm font-semibold mb-4 flex-1">Siswa-siswi belajar bertransaksi sederhana, berbagi, dan menampilkan bakat terbaik di hadapan orang tua.</p>
+                        <a href="#galeri" class="font-display font-bold text-sm text-emerald-700 hover:underline inline-flex items-center gap-1">Lihat Galeri <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Berita 3 -->
+                <article class="card-pop bg-white border-2 border-ink rounded-[2rem] shadow-pop overflow-hidden flex flex-col">
+                    <div class="h-44 overflow-hidden relative border-b-2 border-ink">
+                        <img data-gen-prompt="Warm friendly photo of parents and a child psychologist talking and smiling in a cozy bright kindergarten parenting workshop seminar room"
+                             src="https://placehold.co/600x320/FCE7F3/DB2777?text=Memuat+Foto..." alt="Seminar Parenting" class="w-full h-full object-cover animate-pulse">
+                        <span class="absolute top-3 left-3 bg-popCoral border-2 border-ink text-white text-xs font-extrabold px-3 py-0.5 rounded-full">Edukasi</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> 28 November 2026</div>
+                        <h3 class="font-display font-extrabold text-xl text-ink mb-2 leading-snug">Workshop Parenting: Mendampingi Anak di Era Digital</h3>
+                        <p class="text-slate-600 text-sm font-semibold mb-4 flex-1">Berbagi tips praktis bersama psikolog anak mengenai pengaturan screen time dan komunikasi positif di rumah.</p>
+                        <a href="#kontak" class="font-display font-bold text-sm text-popCoral hover:underline inline-flex items-center gap-1">Hubungi Admin <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CERITA ORANG TUA ==================== -->
+    <section id="testimoni" class="py-16 lg:py-24 bg-popLilac/20 border-y-2 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block bg-white border-2 border-ink font-extrabold text-xs px-3.5 py-1 rounded-full shadow-pop-sm mb-3">TESTIMONI</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink">Cerita Ayah & Bunda</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="flex text-popYellow mb-3 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-semibold italic mb-5">"Anak saya yang tadinya pemalu sekarang jadi sangat ceria dan tidak sabar pergi ke sekolah setiap pagi. Guru-gurunya sangat telaten!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-popCoral text-white border-2 border-ink font-display font-bold flex items-center justify-center">RS</div>
+                        <div>
+                            <h4 class="font-display font-bold text-ink leading-none">Bunda Rina S.</h4>
+                            <span class="text-xs font-bold text-slate-500">Orang Tua Murid TK A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="flex text-popYellow mb-3 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-semibold italic mb-5">"Program bermain sambil belajarnya luar biasa. Anak saya belajar mengenal huruf dan berhitung dengan cara yang sangat menyenangkan."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-popSky text-ink border-2 border-ink font-display font-bold flex items-center justify-center">AD</div>
+                        <div>
+                            <h4 class="font-display font-bold text-ink leading-none">Ayah Dimas P.</h4>
+                            <span class="text-xs font-bold text-slate-500">Orang Tua Murid TK B</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-ink rounded-[2rem] shadow-pop p-7">
+                    <div class="flex text-popYellow mb-3 gap-1 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-700 font-semibold italic mb-5">"Sekolahnya bersih, aman, dan laporan perkembangan harian sangat informatif. Kami sebagai orang tua merasa sangat tenang."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-popMint text-ink border-2 border-ink font-display font-bold flex items-center justify-center">NL</div>
+                        <div>
+                            <h4 class="font-display font-bold text-ink leading-none">Bunda Nadia L.</h4>
+                            <span class="text-xs font-bold text-slate-500">Orang Tua Murid Playgroup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK & AJAKAN ==================== -->
+    <section id="kontak" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-popSky border-2 border-ink rounded-[2.5rem] shadow-pop-lg p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-ink mb-4">Yuk, Jadwalkan Kunjungan Sekolah!</h2>
+                    <p class="text-slate-800 font-semibold text-base sm:text-lg mb-8 max-w-xl mx-auto lg:mx-0">
+                        Lihat langsung suasana belajar yang ceria, bertemu para guru, dan rasakan pengalaman bermain bersama si kecil sebelum mendaftar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="openModal('daftarModal')" class="btn-pop bg-popYellow text-ink border-2 border-ink font-display font-bold text-lg px-7 py-3.5 rounded-full shadow-pop flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> Form Pendaftaran
+                        </button>
+                        <a href="tel:+6281234567890" class="btn-pop bg-white text-ink border-2 border-ink font-display font-bold text-lg px-7 py-3.5 rounded-full shadow-pop flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone text-popCoral"></i> 0812-3456-7890
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white border-2 border-ink rounded-3xl shadow-pop p-6 space-y-4 text-sm font-semibold">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-popYellow border-2 border-ink flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <div class="font-display font-extrabold text-ink">Alamat Sekolah</div>
+                            <p class="text-slate-600">Jl. Pelabuhan Sepaku 4, Bumi Harapan, Sepaku, Kalimantan Timur</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-popMint border-2 border-ink flex items-center justify-center shrink-0"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <div class="font-display font-extrabold text-ink">Jam Operasional</div>
+                            <p class="text-slate-600">Senin - Jumat: 07.30 - 15.00 WITA</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-popCoral text-white border-2 border-ink flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <div class="font-display font-extrabold text-ink">Email Resmi</div>
+                            <p class="text-slate-600">info@tkmitrapradana.sch.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-ink text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-popYellow text-ink border-2 border-white flex items-center justify-center">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <span class="font-display font-extrabold text-xl">TK Mitra Pradana</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-400 text-center">
+                &copy; 2026 TK Mitra Pradana. Seluruh hak cipta dilindungi.
+            </p>
+            <div class="flex gap-3">
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-popCoral text-white flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-popSky hover:text-ink text-white flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-popMint hover:text-ink text-white flex items-center justify-center transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PENDAFTARAN ==================== -->
+    <div id="daftarModal" class="hidden fixed inset-0 z-[100] bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-linen border-2 border-ink rounded-[2rem] shadow-pop-lg max-w-lg w-full p-6 sm:p-8 relative modal-enter max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('daftarModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white border-2 border-ink hover:bg-popCoral hover:text-white flex items-center justify-center transition-colors" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-popYellow border-2 border-ink shadow-pop-sm flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-star text-ink"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-ink">Form Pendaftaran & Tur</h3>
+                <p class="text-sm font-semibold text-slate-600 mt-1">Isi data singkat di bawah ini, tim kami akan segera menghubungi Anda.</p>
+            </div>
+
+            <form id="formPendaftaran" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-ink mb-1">Nama Lengkap Orang Tua</label>
+                    <input type="text" required placeholder="Contoh: Ibu Rina Wijaya" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-ink focus:ring-2 focus:ring-popSky focus:outline-none font-semibold">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-ink mb-1">Nomor WhatsApp</label>
+                    <input type="tel" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-ink focus:ring-2 focus:ring-popSky focus:outline-none font-semibold">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-ink mb-1">Nama Anak</label>
+                        <input type="text" required placeholder="Nama panggilan" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-ink focus:ring-2 focus:ring-popSky focus:outline-none font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-ink mb-1">Pilih Program</label>
+                        <select id="selectProgram" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-ink focus:ring-2 focus:ring-popSky focus:outline-none font-semibold">
+                            <option value="Playgroup (2-4 Tahun)">Playgroup (2-4 Tahun)</option>
+                            <option value="TK A (4-5 Tahun)">TK A (4-5 Tahun)</option>
+                            <option value="TK B (5-6 Tahun)">TK B (5-6 Tahun)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-ink mb-1">Catatan / Jadwal Kunjungan (Opsional)</label>
+                    <textarea rows="2" placeholder="Misal: Ingin berkunjung hari Selasa pagi" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-ink focus:ring-2 focus:ring-popSky focus:outline-none font-semibold"></textarea>
+                </div>
+
+                <button type="submit" class="btn-pop w-full bg-popCoral text-white border-2 border-ink font-display font-bold text-lg py-3.5 rounded-2xl shadow-pop">
+                    Kirim Pendaftaran <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+
+            <!-- Pesan Sukses -->
+            <div id="pesanSukses" class="hidden text-center py-6">
+                <div class="w-16 h-16 mx-auto rounded-full bg-popMint border-2 border-ink shadow-pop-sm flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-2xl text-ink mb-2">Terima Kasih!</h4>
+                <p class="text-slate-600 font-semibold mb-6">Data Anda telah kami terima. Admin TK Mitra Pradana akan menghubungi Anda melalui WhatsApp dalam waktu 1x24 jam.</p>
+                <button onclick="closeModal('daftarModal')" class="btn-pop bg-popSky text-ink border-2 border-ink font-display font-bold px-8 py-3 rounded-full shadow-pop-sm">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Kontrol Modal Pendaftaran
+        function openModal(modalId, programName = null) {
+            const modal = document.getElementById(modalId);
+            const form = document.getElementById('formPendaftaran');
+            const sukses = document.getElementById('pesanSukses');
+            
+            if (form && sukses) {
+                form.classList.remove('hidden');
+                form.reset();
+                sukses.classList.add('hidden');
+            }
+
+            if (programName) {
+                const selectProgram = document.getElementById('selectProgram');
+                if (selectProgram) selectProgram.value = programName;
+            }
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('daftarModal');
+            if (e.target === modal) {
+                closeModal('daftarModal');
+            }
+        });
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('formPendaftaran').classList.add('hidden');
+            document.getElementById('pesanSukses').classList.remove('hidden');
+        }
+
+        // Generator Gambar Otomatis menggunakan Gemini 3.1 Flash Lite Image
+        async function generateImageWithRetry(prompt, retries = 3, delay = 1000) {
+            const apiKey = ""; // Disediakan otomatis oleh runtime Canvas
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{
+                    parts: [{ text: prompt }]
+                }],
+                generationConfig: {
+                    responseModalities: ['TEXT', 'IMAGE']
+                }
+            };
+
+            for (let attempt = 0; attempt < retries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                    if (part?.inlineData?.data) {
+                        const mimeType = part.inlineData.mimeType || 'image/png';
+                        return `data:${mimeType};base64,${part.inlineData.data}`;
+                    }
+                    throw new Error('Tidak ada data gambar dalam respons');
+                } catch (err) {
+                    if (attempt === retries - 1) return null;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            return null;
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const images = Array.from(document.querySelectorAll('img[data-gen-prompt]'));
+            const batchSize = 3;
+            for (let i = 0; i < images.length; i += batchSize) {
+                const batch = images.slice(i, i + batchSize);
+                await Promise.all(batch.map(async (img) => {
+                    const prompt = img.getAttribute('data-gen-prompt');
+                    const dataUrl = await generateImageWithRetry(prompt);
+                    if (dataUrl) {
+                        img.src = dataUrl;
+                    }
+                    img.classList.remove('animate-pulse');
+                }));
+            }
+        });
+    </script>
+</body>
+</html>
